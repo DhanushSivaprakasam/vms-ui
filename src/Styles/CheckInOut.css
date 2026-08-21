@@ -1,0 +1,386 @@
+/* CheckInOut.css — restyled to match the Visitors page look */
+
+.cio-page {
+  min-height: 100%;
+  background: #F6F8F7;
+  font-family: 'Inter', sans-serif;
+  color: #132033;
+}
+
+/* ---- Toolbar (was dark navy panel — now a light toolbar like Visitors) --- */
+.cio-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  color: #132033;
+  border-bottom: 1px solid #E3E7E4;
+  flex-wrap: wrap;
+}
+
+.cio-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cio-org-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #F5F6F4;
+  border: 1px solid #E3E7E4;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.cio-org-field label {
+  font-size: 11px;
+  color: #6B7A72;
+  white-space: nowrap;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.cio-org-field input {
+  background: transparent;
+  border: none;
+  color: #132033;
+  font-size: 13px;
+  font-family: 'Roboto Mono', monospace;
+  width: 100px;
+  padding: 5px 2px;
+}
+
+.cio-org-field input:focus {
+  outline: none;
+}
+
+.cio-refresh-btn {
+  background: #fff;
+  border: 1px solid #DCE1DE;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3d4a60;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.cio-refresh-btn:hover {
+  background: #F5F6F4;
+  border-color: #C7CFC9;
+}
+
+.cio-refresh-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.cio-topbar h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: .1px;
+  color: #132033;
+}
+
+.cio-topbar .cio-sub {
+  font-size: 12px;
+  color: #6B7A72;
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+/* ---- QR Scanner button — matches the "+ Create Visitor" green button --- */
+.cio-scan-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #17694E;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.cio-scan-btn:hover { background: #0F5039; }
+.cio-scan-btn:active { transform: scale(0.97); }
+
+.cio-wrap {
+  max-width: 100%;
+  margin: 0;
+  padding: 24px 28px 60px;
+}
+
+/* ---- Scanner panel — light card, same shape as Visitors' cards --------- */
+.cio-scanner-panel {
+  background: #fff;
+  border: 1px solid #E3E7E4;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.cio-scanner-panel .cio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cio-scanner-panel .cio-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #132033;
+}
+
+.cio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #17694E;
+  animation: cio-pulse 1.4s infinite;
+}
+
+@keyframes cio-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+.cio-close-x {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6B7A72;
+  padding: 4px;
+  display: flex;
+  border-radius: 6px;
+  transition: background .12s ease;
+}
+.cio-close-x:hover { background: #F5F6F4; }
+
+#qr-reader,
+.cio-qr-reader {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #E3E7E4;
+  min-height: 260px;
+}
+
+.cio-camera-error {
+  text-align: center;
+  font-size: 12px;
+  color: #B45309;
+  margin-top: 8px;
+}
+
+.cio-scan-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #6B7A72;
+  margin-top: 10px;
+}
+
+.cio-scan-fallback {
+  max-width: 420px;
+  margin: 14px auto 0;
+  display: flex;
+  gap: 8px;
+}
+
+.cio-scan-fallback input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #E3E7E4;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 13px;
+}
+.cio-scan-fallback input:focus {
+  outline: none;
+  border-color: #17694E;
+  box-shadow: 0 0 0 3px rgba(23, 105, 78, 0.12);
+}
+
+.cio-scan-fallback button {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid #17694E;
+  background: #17694E;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cio-scan-fallback button:hover { background: #0F5039; }
+
+/* ---- Toast — light, matching status-pill colors ------------------------- */
+.cio-toast {
+  max-width: 420px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cio-toast.in { background: #E1F5EE; color: #0F6E56; }
+.cio-toast.out { background: #EDECE7; color: #5F5E5A; }
+.cio-toast.warn { background: #FAEEDA; color: #8A5A0B; }
+.cio-toast.err { background: #FCEBEB; color: #A32D2D; }
+
+/* ---- Section title / count pill ----------------------------------------- */
+.cio-section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #132033;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.cio-count-pill {
+  background: #E1F5EE;
+  color: #0F6E56;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---- Table card — matches the Visitors table exactly -------------------- */
+.cio-table-card {
+  background: #fff;
+  border: 1px solid #E3E7E4;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cio-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cio-table thead th {
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6B7A72;
+  background: #FAFBFA;
+  padding: 16px 20px;
+  border-bottom: 1px solid #E3E7E4;
+  white-space: nowrap;
+}
+
+.cio-table tbody td {
+  padding: 18px 20px;
+  font-size: 14.5px;
+  border-bottom: 1px solid #EDF0EE;
+  vertical-align: middle;
+  color: #132033;
+}
+
+.cio-table tbody tr:last-child td { border-bottom: none; }
+.cio-table tbody tr:hover { background: #FAFBFA; }
+
+.cio-name-cell { font-weight: 600; font-size: 14.5px; }
+
+.cio-code-cell {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 13px;
+  color: #6B7A72;
+  letter-spacing: .02em;
+}
+
+.cio-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.cio-status-pill.open { background: #E1F5EE; color: #0F6E56; }
+.cio-status-pill.closed { background: #EDECE7; color: #5F5E5A; }
+.cio-status-pill .cio-sdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cio-time-cell { font-size: 13px; color: #9AA5A0; }
+.cio-time-cell.filled { color: #132033; font-weight: 500; }
+
+.cio-action-cell button {
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: 1px solid #E3E7E4;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #17694E;
+  transition: background .12s ease, border-color .12s ease;
+}
+.cio-action-cell button:hover {
+  background: #E1F5EE;
+  border-color: #B7E0D0;
+}
+
+.cio-action-cell button:disabled {
+  opacity: .5;
+  cursor: default;
+  color: #6B7A72;
+}
+.cio-action-cell button:disabled:hover {
+  background: #fff;
+  border-color: #E3E7E4;
+}
+
+.cio-empty-row td {
+  padding: 44px 16px;
+  text-align: center;
+  color: #6B7A72;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .cio-wrap { padding: 18px 14px 50px; }
+  .cio-topbar { padding: 14px 16px; }
+  .cio-table { font-size: 12.5px; }
+}

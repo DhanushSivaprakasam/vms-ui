@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --vms-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vms-dark: #123f35;
+  --vms-primary: #267c68;
+  --vms-primary-light: #36a58c;
+  --vms-mint: #74d098;
+  --vms-soft: #eef7f1;
+  --vms-surface: #ffffff;
+  --vms-page: #f5f8f6;
+  --vms-border: #d7e8df;
+  --vms-text: #172033;
+  --vms-muted: #66756f;
+  --vms-danger: #dc2626;
+  --vms-danger-soft: #fef2f2;
+  --vms-shadow: 0 22px 60px rgba(18, 63, 53, 0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--vms-font);
+  background: var(--vms-page); -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+#root { width: 100%; }
+
+.app-layout { display: flex; height: 100vh; overflow: hidden; }
+
+.main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+.page-content { flex: 1; overflow-y: auto; overflow-x: hidden; background: transparent; }
+
+
+/* GLOBAL FONT LOCK - always wins over any page-specific font-family */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+
+.page-content--fixed {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
